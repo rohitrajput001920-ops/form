@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    <h1>Registration form</h1>
+    <form onsubmit="return validateMobile()">
+         <label for="Name">Name :</label>
+        <input type="text" placeholder="Enter your name" required>
+        <br><br>
+
+        <label for="Password">Password :</label>
+        <input type="password" placeholder="Enter your password" required>
+        <br><br>
+
+        <label for="number">Mob. No. :</label>
+        <input type="text" placeholder="Enter your mob. no." id="mobile" maxlength="10" required>
+         <p id="result"></p>
+        <br>
+
+        <label for="Email">Email :</label>
+        <input type="email" placeholder="Enter your Email" required>
+        <h3>Select your class</h3>
+        <input type="radio" value="Class XI" name="class" id="100">Class XI
+        <Br>
+
+        <input type="radio" value="XII" name="class" id="101">Class XII
+        <h3>Select Your Favorite subject</h3>
+        <input type="checkbox" class="subject" id="001">Mathematics
+        <input type="checkbox" class="subject" id="002">Physics
+        <input type="checkbox" class="subject" id="003">Chemistry
+        <input type="checkbox" class="subject" id="004">Biology
+        <input type="checkbox" class="subject" id="005">English
+        <input type="checkbox" class="subject" id="006">Hindi
+
+        <h3>Select your city</h3>
+        <select name="city" id="">
+            <option value="Delhi">Delhi</option>
+            <option value="Gurugram">Gurugram</option>
+            <option value="Jaipur">Jaipur</option>
+            <option value="Mumbai">Mumbai</option>
+            </select>
+            <br>
+
+            <h3>Select your Gender</h3>
+            <input type="radio" value="Male" name="110" id="101">Male
+            <br>
+           <input type="radio" value="Female" id="102" name="110">Female
+            <br>
+
+            <h3>Admission Date</h3>
+            <input type="date" id="104" required>
+            <br>
+
+            <h3>Feedback</h3>
+            <input type="text" id="105">
+            <br><br>
+            <input type="submit" id="106" value="submit" onclick="validatemobile">
+            
+        
+    </form>
+<script>
+function validateMobile() {
+    const mob = document.getElementById("mobile").value;
+    const pattern = /^[6-9][0-9]{9}$/;  // starts with 6-9 and total 10 digits
+
+    if (pattern.test(mob)) {
+        document.getElementById("result").innerHTML = "Valid Mobile Number";
+        document.getElementById("result").style.color = "green";
+        return true;
+    } else {
+        document.getElementById("result").innerHTML = "Invalid Mobile Number";
+        document.getElementById("result").style.color = "red";
+        return false;
+    }
+}
+</script>
+</body>
+</html>
